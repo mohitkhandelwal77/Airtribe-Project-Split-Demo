@@ -42,5 +42,18 @@
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   }
 
-  root.HBStore = { load: load, save: save, newId: newId, setUser: setUser };
+  // The trips this phone knows about (online trips). Only the link code, the organiser code and a
+  // "this is me" pick are kept here; the trip itself lives online. Shared by everyone on this phone.
+  var TRIPS_KEY = 'hisaab-barabar-trips-v2';
+  function loadTrips() {
+    try {
+      var list = JSON.parse(localStorage.getItem(TRIPS_KEY) || '[]');
+      return Array.isArray(list) ? list.filter(function (t) { return t && typeof t.code === 'string'; }) : [];
+    } catch (e) { return []; }
+  }
+  function saveTrips(list) {
+    try { localStorage.setItem(TRIPS_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
+  }
+
+  root.HBStore = { load: load, save: save, newId: newId, setUser: setUser, loadTrips: loadTrips, saveTrips: saveTrips };
 })(window);

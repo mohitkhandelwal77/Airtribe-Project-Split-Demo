@@ -6,10 +6,10 @@ A fun, friends-style web app to split expenses on a group trip. Create a group, 
 
 **Live:** https://hisab-barabar-two.vercel.app/
 
-**Status:** Phase 1 (version 1) is built. Data is saved in this browser only. Login, sharing between phones and UPI come in later phases (see docs/BUILD_PLAN.md).
+**Status:** Trips are saved online (Supabase) and open from a share link, so friends on different phones see the same trip. No login needed. Google sign-in is optional and still demo level. UPI payments come later (see docs/BUILD_PLAN.md and docs/API_PLAN.md).
 
 ## Try it
-Double-click `index.html`. Nothing to install. (Or serve the folder with any simple web server.)
+Open the live link above, or serve this folder with any simple web server and open it (the page needs internet to reach the saved trips). Nothing to install.
 
 ## Folders
 - `index.html`: the front door of the app

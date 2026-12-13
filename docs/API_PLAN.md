@@ -26,7 +26,6 @@ The long code stops strangers **guessing** a trip. It does not stop anyone who *
 | organiser_code | Second code, only given to the creator. Nobody can read it back |
 | name, type | "Goa"; Trip, Party, Office, Home or Other |
 | created_at, last_activity_at | Dates, used to find trips idle for 12 months |
-| deleted_at | Empty unless the organiser erased it |
 
 **friends**
 | Column | Holds |
@@ -102,6 +101,8 @@ The rupee split is worked out by the app each time, not saved, so the numbers ca
 - Trips idle for 12 months are erased, with their friends, expenses and history.
 - Deleted expenses are erased for good after 30 days.
 - "Remove from my phone" only hides a trip on that phone. Only the organiser can erase it for everyone.
+- Organiser "Erase for everyone" is a real erase (nothing is kept), done in the right order: expenses first, then the trip.
+- Status: built and live in Supabase (functions create_trip, get_trip, add_friend, remove_friend, add_expense, update_expense, delete_expense, restore_expense, rename_trip, delete_trip; sign-in extras remember_trip, claim_organiser, list_my_trips exist but are not used by the app until real Google sign-in is connected to Supabase). A daily cleanup runs at 03:00 India time.
 
 ## Moving the trips already on phones
 A "Share this trip" button uploads a trip from the phone to the online store and gives back the link. Trips not shared stay on the phone.
