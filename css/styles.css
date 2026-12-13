@@ -77,6 +77,14 @@ ul { list-style: none; margin: 0; padding: 0; }
 :focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 .link-btn { background: none; border: 0; min-height: var(--touch); padding: 0 var(--space-2); color: var(--owe); font-weight: 900; cursor: pointer; text-decoration: underline; }
 
+/* sign-in screen and small buttons */
+.login { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding-top: 56px; text-align: center; }
+.login > p { max-width: 320px; }
+#g-btn { min-height: 44px; display: flex; justify-content: center; }
+.btn-sm { min-height: 40px; padding: 0 var(--space-4); }
+.link-btn.muted { color: var(--muted); }
+.topbar > .title.grow { display: block; }
+
 /* top bar */
 .topbar { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); }
 .icon-btn {

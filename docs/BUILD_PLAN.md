@@ -2,7 +2,7 @@
 
 Each step ends with something you can open and check. All screens follow design/DESIGN.md. Phase 1 uses plain HTML, CSS and JavaScript with nothing to install. Phases 2 and 3 need an online service (see API_PLAN.md).
 
-**Status (2026-12-13):** Phase 1 is built (steps 1 to 8). All 8 checks in ACCEPTANCE.md pass; results are in tests/. In version 1 there is no "You" or profile yet (that comes with login in Phase 2), so balances are shown for every friend. Next: put it online (see the deploy step below), then Phase 2.
+**Status (2026-12-13):** Phase 1 is built (steps 1 to 8). All 8 checks in ACCEPTANCE.md pass; results are in tests/. In version 1 there is no "You" or profile yet (that comes with login in Phase 2), so balances are shown for every friend. Google sign-in screen added (demo level, add your client ID in js/config.js). Next: deploy to Vercel, then Phase 2.
 
 ## Phase 1: core app (this browser only)
 | # | Step | You can check | Test result in |
@@ -20,9 +20,9 @@ Each step ends with something you can open and check. All screens follow design/
 | # | Step | You can check |
 |---|---|---|
 | 9 | Pick the online service and agree costs (API_PLAN.md decisions) | Your OK |
-| 10 | Login: mobile, 6-digit code, resend, wrong number, name and colour | Log in on two phones |
+| 10 | Real Google login checked on a server, name and photo from Google | Log in on two phones |
 | 11 | Groups saved online and shared across phones | Expense added on one phone shows on the other |
-| 12 | Invites: link, QR, add by mobile, "Is this you?" | Join from a WhatsApp link |
+| 12 | Invites: link, QR, add by email, "Is this you?" | Join from a WhatsApp link |
 | 13 | Groups list and Activity | Overall owed and owe numbers match |
 
 ## Phase 3: extras

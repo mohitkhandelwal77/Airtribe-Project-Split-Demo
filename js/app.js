@@ -5,11 +5,18 @@
 (function () {
   'use strict';
 
-  var L = window.HBLogic, S = window.HBStore;
+  var L = window.HBLogic, S = window.HBStore, A = window.HBAuth;
+  var CLIENT_ID = (window.HB_CONFIG && window.HB_CONFIG.googleClientId) || '';   // empty = no sign-in
 
-  // ---------- data ----------
-  var loaded = S.load();
-  var data = loaded.data;
+  // ---------- who is using the app ----------
+  var session = CLIENT_ID ? A.getSession() : null;   // a signed-in Google user, or null
+  var guest = false;                                   // chose "Skip for now" in this tab
+  try { guest = sessionStorage.getItem('hb-guest') === '1'; } catch (e) { /* fine */ }
+
+  // ---------- data (each signed-in person has their own list on this device) ----------
+  var loaded, data;
+  function loadData() { S.setUser(session ? session.sub : null); loaded = S.load(); data = loaded.data; }
+  loadData();
 
   var COLORS = ['#6C4DFF', '#FF5C8A', '#FFD23F', '#7DE0B5', '#5CC8FF', '#C9B8FF', '#FF9F43', '#9BE564'];
   var TYPES = {
@@ -83,6 +90,13 @@
 
   var lastKey = '';
   function render() {
+    if (CLIENT_ID && !session && !guest) {
+      tabbar.hidden = true;
+      main.innerHTML = viewLogin();
+      window.scrollTo(0, 0);
+      startGoogleButton();
+      return;
+    }
     var r = parseRoute();
     var key = r.name + ':' + (r.id || '');
     var group = r.id ? findGroup(r.id) : null;
@@ -108,7 +122,7 @@
 
   // ---------- screens ----------
   function viewGroups() {
-    var out = '<section class="screen"><h1 class="title">Namaste!</h1>';
+    var out = '<section class="screen">' + greeting();
     if (data.groups.length === 0) {
       out += '<div class="empty">' +
         '<div class="coins" aria-hidden="true"><span class="coin coin-1">₹</span><span class="coin coin-2">₹</span><span class="coin coin-3">₹</span></div>' +
@@ -129,6 +143,30 @@
       out += '</ul><button class="btn btn-primary press wide" type="button" data-action="go" data-to="#/new">New group</button>';
     }
     return out + '</section>';
+  }
+
+  function greeting() {
+    var name = session ? ', ' + esc(session.first) : '';
+    var btn = '';
+    if (CLIENT_ID) {
+      btn = session
+        ? '<button class="btn btn-quiet btn-sm press" type="button" data-action="sign-out">Sign out</button>'
+        : '<button class="btn btn-yellow btn-sm press" type="button" data-action="sign-in">Sign in</button>';
+    }
+    return '<header class="topbar"><h1 class="title grow">Namaste' + name + '!</h1>' + btn + '</header>';
+  }
+
+  function viewLogin() {
+    return '<section class="screen login">' +
+      '<div class="coins" aria-hidden="true"><span class="coin coin-1">\u20B9</span><span class="coin coin-2">\u20B9</span><span class="coin coin-3">\u20B9</span></div>' +
+      '<h1 class="title rise">Hisaab Barabar</h1>' +
+      '<p class="small rise">Dosti pakki, kharcha apna apna.</p>' +
+      '<p class="rise">Sign in with Google. No password and no code to type.</p>' +
+      '<div id="g-btn" class="rise" aria-label="Sign in with Google"></div>' +
+      '<p class="error" id="login-err" role="alert"></p>' +
+      '<button class="link-btn muted" type="button" data-action="guest">Skip for now</button>' +
+      '<p class="small">We only read your name and email from Google. We never post anything. In this version your groups stay on this device.</p>' +
+      '</section>';
   }
 
   function viewNew() {
@@ -328,6 +366,43 @@
       '<button type="button" class="btn btn-danger press" data-action="confirm-yes">' + esc(yes) + '</button></div></div></div>';
   }
 
+  // ---------- Google sign-in ----------
+  var gsiPromise = null;
+  function loadGsi() {
+    if (window.google && window.google.accounts && window.google.accounts.id) { return Promise.resolve(); }
+    if (!gsiPromise) {
+      gsiPromise = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+        s.onload = resolve;
+        s.onerror = function () { gsiPromise = null; reject(new Error('could not load')); };
+        document.head.appendChild(s);
+      });
+    }
+    return gsiPromise;
+  }
+  function startGoogleButton() {
+    loadGsi().then(function () {
+      var box = document.getElementById('g-btn');
+      if (!box) { return; }
+      window.google.accounts.id.initialize({ client_id: CLIENT_ID, callback: onCredential });
+      window.google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: 280 });
+    }).catch(function () {
+      setErr('login-err', 'Could not reach Google. Check your internet, or skip for now.');
+    });
+  }
+  function onCredential(resp) {
+    var res = A.decodeCredential(resp && resp.credential, CLIENT_ID);
+    if (!res.ok) { setErr('login-err', res.error); return; }
+    session = res.user; guest = false;
+    try { sessionStorage.removeItem('hb-guest'); } catch (e) { /* fine */ }
+    A.setSession(session);
+    loadData();
+    location.hash = '#/';
+    render();
+    toast('Signed in as ' + session.first);
+  }
+
   // ---------- actions ----------
   function currentGroup() { var r = parseRoute(); return r.id ? findGroup(r.id) : null; }
   function setErr(id, msg) { var el = document.getElementById(id); if (el) { el.textContent = msg || ''; } }
@@ -338,6 +413,20 @@
     var a = el.getAttribute('data-action'), g = currentGroup();
 
     if (a === 'go') { go(el.getAttribute('data-to')); }
+    else if (a === 'guest') {
+      guest = true; try { sessionStorage.setItem('hb-guest', '1'); } catch (e) { /* fine */ }
+      session = null; loadData(); location.hash = '#/'; render();
+    }
+    else if (a === 'sign-in') {
+      guest = false; try { sessionStorage.removeItem('hb-guest'); } catch (e) { /* fine */ }
+      render();
+    }
+    else if (a === 'sign-out') {
+      A.clearSession(); session = null; guest = false;
+      try { sessionStorage.removeItem('hb-guest'); } catch (e) { /* fine */ }
+      if (window.google && window.google.accounts && window.google.accounts.id) { window.google.accounts.id.disableAutoSelect(); }
+      loadData(); location.hash = '#/'; render(); toast('Signed out');
+    }
     else if (a === 'pick-type') { newForm.type = el.getAttribute('data-type'); render(); }
     else if (a === 'tab') { ui.tab = el.getAttribute('data-tab'); ui.open = null; render(); }
     else if (a === 'open-exp') { var id = el.getAttribute('data-id'); ui.open = ui.open === id ? null : id; render(); }

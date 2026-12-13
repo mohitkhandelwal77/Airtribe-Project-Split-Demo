@@ -10,7 +10,7 @@
 
 ## 2. Target users
 - Friend groups of 3 to 10 people in India (trips, parties, flats, outings), amounts in rupees.
-- Phone-only users. They will join from a WhatsApp, Instagram or email link, and sign up only with a mobile number.
+- Phone-only users. They will join from a WhatsApp, Instagram or email link, and sign in with their Google account (free, no SMS cost).
 
 ## 3. User personas
 | Persona | Who | Wants |
@@ -20,9 +20,9 @@
 | **Neha, the careful one (28)** | Hates being short-changed | A clear balance, a budget she can watch, numbers she can trust |
 
 ## 4. User journey
-1. **Log in:** mobile number, 6-digit code, name and colour.
+1. **Sign in:** with Google (one tap, no password, no code).
 2. **Create a group:** name, type (Trip, Party, Office, Home, Other), optional budget.
-3. **Invite:** share a link on WhatsApp, Instagram or email, show a QR code, or add a friend by mobile number.
+3. **Invite:** share a link on WhatsApp, Instagram or email, show a QR code, or add a friend by name or email.
 4. **Join:** a friend opens the link, logs in and lands in the group (or confirms "Is this you?").
 5. **Add expenses:** what, who paid, amount in ₹, who shares (equally).
 6. **Check:** balances, total spent, budget left.
@@ -40,7 +40,7 @@
 | Metric | Target |
 |---|---|
 | Add one expense | under 30 seconds |
-| Log in with a code | under 60 seconds, 90% succeed |
+| Sign in with Google | under 15 seconds, 90% succeed |
 | Invited friends who join from the link | at least 70% |
 | Groups with 3 or more expenses | at least 60% |
 | Settle-up list correct (balances reach zero) | 100% |
@@ -48,7 +48,7 @@
 
 ## 7. MVP scope (built in phases)
 **Phase 1, core:** groups, friends, expenses (equal split, whole rupees), balances, simplest "who pays whom", settled-state confetti. Saved in this browser only.
-**Phase 2, online:** login with a mobile code, groups shared across phones, invite link and QR, "Is this you?" claim, Activity.
+**Phase 2, online:** Google sign-in (the sign-in screen is already built, checked online later), groups shared across phones, invite link and QR, "Is this you?" claim, Activity.
 **Phase 3, extras:** trip budget gauge and "what if we spend more", UPI settle-up with confirmation, Account screen.
 **Out for now:** unequal splits, other currencies, receipts, holding or moving money inside the app.
 
@@ -59,7 +59,8 @@
 - Whole rupees only, equal split. Any extra rupee goes to the first people in the split.
 - **Phase 1 data lives only in one browser.** Login, shared groups and links need online services (docs/API_PLAN.md).
 - The app never holds money. UPI opens the user's own UPI app; the receiver confirms.
-- We store only what is needed. A privacy policy is needed before launch; numbers stay hidden from friends.
+- We store only what is needed (Google name and email). A privacy policy is needed before launch; emails stay hidden from friends.
+- Sign-in uses Google (free) instead of SMS codes, which cost money per message. Phone-number login can return later if needed.
 - Groups are small (up to about 10 people).
 
 ## 9. Features
@@ -67,9 +68,9 @@
 |---|---|
 | P1: groups, friends, expenses, balances, fewest-payments list | Edit an expense |
 | P1: phone-first layout, light animation, confetti when settled | Unequal splits |
-| P2: login with mobile and 6-digit code (resend, wrong number) | Dark mode, sound effects |
+| P2: Google sign-in, name and photo from Google | Dark mode, sound effects |
 | P2: name and colour profile | Hindi text option |
-| P2: invite by link, QR or mobile; "Is this you?" | Spending donut by category |
+| P2: invite by link, QR or email; "Is this you?" | Spending donut by category |
 | P2: groups list with owed and owe totals; Activity | Recurring expenses |
 | P3: budget gauge, amount left in words, "what if we spend more" | Settle-up card for WhatsApp |
 | P3: UPI settle-up with slide to pay and receiver confirmation | Notifications outside the app |

@@ -78,7 +78,8 @@ System font Trebuchet MS (then Segoe UI). Nothing under 11px.
 | Screen | What it shows |
 |---|---|
 | Splash | Purple blobs merge, then the logo, title and login form appear |
-| Phone | "Your mobile number", +91 field, keypad, "We text you a 6-digit code. No password to remember.", "You join Mussoorie Trip after this" when opened from a link, Terms and Privacy line, "Send me a code" |
+| Sign in (built) | "Sign in with Google. No password and no code to type.", Google button, "Skip for now", note that groups stay on this device. Replaces the three screens below, which are kept only as a record |
+| Phone (not used now) | "Your mobile number", +91 field, keypad, "We text you a 6-digit code. No password to remember.", "You join Mussoorie Trip after this" when opened from a link, Terms and Privacy line, "Send me a code" |
 | Code | Six boxes, "Wrong number?", "Send again in 0:24", "Get the code on WhatsApp instead" |
 | Profile | "What should friends call you?", name, pick a colour (8 choices). Number stays hidden |
 | Groups | "Namaste, Aman", overall you are owed or you owe, "Needs your attention", list of groups |

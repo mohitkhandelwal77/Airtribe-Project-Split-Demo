@@ -25,3 +25,9 @@ When I try to save an expense with no amount, or with "12.5" or "abc", I should 
 
 **8. Everything stays after a refresh, and deleting works.**
 When I refresh the page, I should see my groups, friends and expenses exactly as they were. When I delete an expense and confirm, the total and balances change. When I delete the group and confirm, I should see the empty start again.
+
+**9. Sign-in screen (when a Google client ID is set).**
+When the app has a Google client ID and I am not signed in, I should see the sign-in screen: "Sign in with Google", the Google button area and "Skip for now". When I skip, I should see my groups list with a "Sign in" button. When I am signed in as Mohit, I should see "Namaste, Mohit!" and a "Sign out" button. A group I make while signed in is not there after I sign out and skip. (This is tested with a fake sign-in, because a test cannot pick a real Google account.)
+
+**10. Real Google sign-in (you check this by hand, after deploying).**
+When I tap the Google button on the live site and pick my real Google account, I should see "Namaste, <my first name>!". When I refresh, I should still be signed in. When I tap "Sign out", I should see the sign-in screen again.
