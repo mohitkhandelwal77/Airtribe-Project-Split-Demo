@@ -4,6 +4,8 @@
 
 A fun, friends-style web app to split expenses on a group trip. Create a group, add friends, add expenses, see who owes whom and the fewest payments to settle up. Built for phones.
 
+**Live:** https://hisab-barabar-two.vercel.app/
+
 **Status:** Phase 1 (version 1) is built. Data is saved in this browser only. Login, sharing between phones and UPI come in later phases (see docs/BUILD_PLAN.md).
 
 ## Try it
