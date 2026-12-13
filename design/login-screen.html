@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hisaab Barabar: login screen design (not the app)</title>
+<style>
+  :root{--cream:#FFF6E5;--ink:#1F1A2E;--purple:#6C4DFF;--yellow:#FFD23F;--pink:#FF5C8A;--green:#12A66A;--red:#E8384F}
+  *{box-sizing:border-box}
+  body{margin:0;background:#E9E2D0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink)}
+  .board{padding:24px 12px 48px}
+  h1{text-align:center;font-size:22px;margin:0 0 4px}
+  p.note{text-align:center;margin:0 0 24px;font-size:14px;opacity:.7}
+  .row{display:flex;flex-wrap:wrap;gap:28px;justify-content:center}
+  .col{width:340px}
+  .label{font-weight:800;margin:0 0 8px;text-align:center}
+  .phone{width:340px;height:660px;background:var(--cream);border:3px solid var(--ink);border-radius:32px;overflow:hidden;position:relative;box-shadow:6px 6px 0 var(--ink)}
+  .scroll{padding:22px 20px 100px;height:100%;overflow:auto}
+  .logo{font-size:56px;text-align:center;margin:10px 0 0;animation:wave 3s ease-in-out infinite}
+  @keyframes wave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  @media (prefers-reduced-motion:reduce){.logo,.cta{animation:none}}
+  .name{font-weight:900;font-size:28px;text-align:center;letter-spacing:-.5px;margin:6px 0 0}
+  .tag{text-align:center;font-size:14px;opacity:.75;margin:4px 0 22px}
+  .card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:3px 3px 0 var(--ink)}
+  .invite{background:var(--yellow);font-size:14px;line-height:1.35}
+  label{display:block;font-weight:800;font-size:13px;margin:0 0 6px}
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tab{flex:1;text-align:center;border:2px solid var(--ink);border-radius:999px;padding:10px;font-weight:800;font-size:14px;background:#fff;min-height:44px}
+  .tab.on{background:var(--purple);color:#fff;box-shadow:2px 2px 0 var(--ink)}
+  .input{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:13px;font-size:17px;color:#777;display:flex;gap:8px;align-items:center}
+  .input b{color:var(--ink)}
+  .hint{font-size:12px;opacity:.7;margin-top:8px;line-height:1.4}
+  .cta{position:absolute;left:20px;right:20px;bottom:20px;background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px;text-align:center;font-weight:900;font-size:16px;box-shadow:3px 3px 0 var(--ink);animation:bounce 2.4s ease-in-out infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .boxes{display:flex;gap:8px;justify-content:space-between}
+  .box{width:44px;height:54px;border:2px solid var(--ink);border-radius:12px;background:#fff;display:grid;place-items:center;font-size:24px;font-weight:900}
+  .box.on{background:var(--yellow)}
+  .link{color:var(--purple);font-weight:800;font-size:14px}
+  .emojis{display:flex;flex-wrap:wrap;gap:10px}
+  .em{width:48px;height:48px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:24px;background:#fff}
+  .em.on{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
+  .step{font-size:12px;font-weight:800;opacity:.6;text-align:center;margin-bottom:6px}
+  .legend{max-width:760px;margin:32px auto 0;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px;font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="board">
+  <h1>Hisaab Barabar: login screen</h1>
+  <p class="note">A picture of the idea, not the working app. Phone and email shown here are made-up samples.</p>
+
+  <div class="row">
+
+    <!-- A: LOGIN -->
+    <div class="col">
+      <p class="label">A. Login (first screen)</p>
+      <div class="phone"><div class="scroll">
+        <div class="logo">🤝</div>
+        <div class="name">Hisaab Barabar</div>
+        <p class="tag">Dosti pakki, kharcha apna apna.</p>
+
+        <div class="tabs"><div class="tab on">Mobile</div><div class="tab">Email</div></div>
+        <label>Your mobile number</label>
+        <div class="input"><b>+91</b> <span>98XXX XXXXX</span></div>
+        <div class="hint">No password needed. We will send you a code to check it is you.</div>
+      </div>
+      <div class="cta">Send me a code</div></div>
+    </div>
+
+    <!-- B: LOGIN FROM INVITE LINK -->
+    <div class="col">
+      <p class="label">B. Same screen, opened from an invite link</p>
+      <div class="phone"><div class="scroll">
+        <div class="logo">🤝</div>
+        <div class="name">Hisaab Barabar</div>
+        <p class="tag">Dosti pakki, kharcha apna apna.</p>
+
+        <div class="card invite">🏔️ <b>Riya</b> invited you to <b>Mussoorie Trip</b>.<br>Log in and you will join the group straight away.</div>
+
+        <div class="tabs"><div class="tab">Mobile</div><div class="tab on">Email</div></div>
+        <label>Your email</label>
+        <div class="input"><span>you@example.com</span></div>
+        <div class="hint">No password needed. We will email you a code.</div>
+      </div>
+      <div class="cta">Send me a code</div></div>
+    </div>
+
+    <!-- C: CODE -->
+    <div class="col">
+      <p class="label">C. Enter the code</p>
+      <div class="phone"><div class="scroll">
+        <div class="step">Step 1 of 2</div>
+        <div class="name" style="text-align:left;font-size:24px;margin-top:14px">Check your phone 📱</div>
+        <p class="hint" style="font-size:14px;margin:6px 0 20px">We sent a 6-digit code to +91 98XXX XXXXX.</p>
+        <div class="boxes">
+          <div class="box on">4</div><div class="box on">8</div><div class="box on">2</div>
+          <div class="box"></div><div class="box"></div><div class="box"></div>
+        </div>
+        <p class="hint" style="margin-top:16px">Did not get it? <span class="link">Send again</span> · <span class="link">Wrong number?</span></p>
+      </div>
+      <div class="cta">Verify</div></div>
+    </div>
+
+    <!-- D: NAME -->
+    <div class="col">
+      <p class="label">D. Tell your friends who you are</p>
+      <div class="phone"><div class="scroll">
+        <div class="step">Step 2 of 2</div>
+        <div class="name" style="text-align:left;font-size:24px;margin-top:14px">What should friends call you?</div>
+        <div style="height:16px"></div>
+        <label>Your name</label>
+        <div class="input"><span>Riya</span></div>
+        <div style="height:16px"></div>
+        <label>Pick your face</label>
+        <div class="emojis">
+          <div class="em on">😎</div><div class="em">🤓</div><div class="em">🥳</div><div class="em">😜</div>
+          <div class="em">🤠</div><div class="em">🦁</div><div class="em">🦄</div><div class="em">🐼</div>
+        </div>
+        <div class="hint" style="margin-top:14px">Friends in your groups see this name and face. Your number or email stays private.</div>
+      </div>
+      <div class="cta">Let's go 🎉</div></div>
+    </div>
+
+  </div>
+
+  <div class="legend">
+    <b>What happens next</b><br>
+    After login you land on <b>My groups</b>: one group per occasion (Mussoorie Trip, Bachelorette Party, Office Outing...), each with its own friends and expenses.<br>
+    If you came from an invite link, you skip that and go straight into the group you were invited to.
+  </div>
+</div>
+</body>
+</html>

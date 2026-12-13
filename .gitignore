@@ -1,0 +1,15 @@
+# personal Claude settings and local tool files
+.claude/
+CLAUDE.local.md
+
+# secrets, never commit
+.env
+.env.*
+*.pem
+*.key
+
+# computer clutter
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

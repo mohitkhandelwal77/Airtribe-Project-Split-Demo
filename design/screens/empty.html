@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>No groups yet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{text-decoration:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.rise{animation:rise .55s cubic-bezier(.16,1,.3,1) both}
+.press{transition:transform 90ms cubic-bezier(.34,1.56,.64,1),box-shadow 90ms cubic-bezier(.16,1,.3,1)}
+.press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1F1A2E !important}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#FFF6E5;color:#1F1A2E;padding:24px 20px;display:flex;flex-direction:column">
+<h1 style="margin:0;font-size:26px;line-height:1.1;font-weight:900;letter-spacing:-0.5px">Namaste, Aman</h1>
+
+<div style="flex-grow:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding-bottom:70px;text-align:center">
+<div aria-hidden="true" style="position:relative;width:280px;height:210px">
+<div style="position:absolute;left:20px;top:46px;width:128px;height:128px;box-sizing:border-box;border-radius:50%;background:#6C4DFF;border:3px solid #1F1A2E;box-shadow:5px 5px 0 #1F1A2E;display:flex;align-items:center;justify-content:center;color:#fff;font-size:56px;font-weight:900;animation:float 4.2s ease-in-out infinite">₹</div>
+<div style="position:absolute;left:150px;top:8px;width:92px;height:92px;box-sizing:border-box;border-radius:50%;background:#FF5C8A;border:3px solid #1F1A2E;box-shadow:4px 4px 0 #1F1A2E;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;animation:float 3.6s ease-in-out infinite .6s">₹</div>
+<div style="position:absolute;left:158px;top:118px;width:68px;height:68px;box-sizing:border-box;border-radius:50%;background:#FFD23F;border:3px solid #1F1A2E;box-shadow:3px 3px 0 #1F1A2E;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;animation:float 3.9s ease-in-out infinite 1.1s">₹</div>
+</div>
+<h2 class="rise" style="margin:0;font-size:28px;line-height:1.15;font-weight:900;letter-spacing:-0.4px;animation-delay:.1s">Start with one group</h2>
+<p class="rise" style="margin:0;max-width:300px;font-size:15px;line-height:1.5;color:#5A5470;animation-delay:.2s">A trip, a flat, a party. Add expenses, set a budget, see who owes what and settle on UPI.</p>
+<a href="NewGroup.dc.html" class="rise press" style="width:100%;max-width:320px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:8px;background:#FF5C8A;color:#1F1A2E;border:2px solid #1F1A2E;border-radius:18px;font-size:17px;font-weight:900;box-shadow:4px 4px 0 #1F1A2E;animation-delay:.3s">Create a group</a>
+<p class="rise" style="margin:0;max-width:290px;font-size:13px;line-height:1.45;color:#5A5470;animation-delay:.4s">Got an invite link? Tap it in WhatsApp and you join straight away.</p>
+</div>
+
+<nav aria-label="Main" style="position:absolute;left:20px;right:20px;bottom:16px;height:64px;box-sizing:border-box;padding:8px;display:flex;align-items:center;justify-content:space-between;background:#1F1A2E;border-radius:32px">
+<a href="Empty.dc.html" aria-current="page" style="height:48px;box-sizing:border-box;padding:0 20px;display:flex;align-items:center;gap:8px;background:#FFD23F;color:#1F1A2E;border-radius:24px;font-size:14px;font-weight:900"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 14c2.5 0 4.5 1.7 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Groups</a>
+<a href="Activity.dc.html" aria-label="Activity" style="width:64px;height:48px;display:flex;align-items:center;justify-content:center;color:#fff"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+<a href="Account.dc.html" aria-label="Account" style="width:64px;height:48px;display:flex;align-items:center;justify-content:center;color:#fff"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

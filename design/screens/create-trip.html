@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New group</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{text-decoration:none}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bump{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.rise{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+.press{transition:transform 90ms cubic-bezier(.34,1.56,.64,1),box-shadow 90ms cubic-bezier(.16,1,.3,1)}
+.press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1F1A2E !important}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#FFF6E5;color:#1F1A2E;padding:24px 20px;display:flex;flex-direction:column;gap:14px">
+
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Groups.dc.html" aria-label="Back" style="width:44px;height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #1F1A2E;border-radius:50%"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke="#1F1A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<h1 style="margin:0;font-size:26px;font-weight:900;letter-spacing:-0.4px">New group</h1>
+</div>
+
+<div class="rise" style="display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #1F1A2E;border-radius:24px;padding:16px;box-shadow:5px 5px 0 #1F1A2E">
+<div key="{{typeKey}}" style="width:64px;height:64px;box-sizing:border-box;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:2px solid #1F1A2E;border-radius:20px;transition:background 240ms cubic-bezier(.16,1,.3,1);animation:bump 350ms cubic-bezier(.16,1,.3,1);background: {{tileBg}}"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="{{icon}}" fill="none" stroke="{{tileFg}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div style="min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:22px;line-height:1.15;font-weight:900;overflow-wrap:anywhere">{{previewName}}</span><span style="font-size:13px;color:#5A5470">{{typeLabel}} · {{budgetLine}}</span></div>
+</div>
+
+<label for="gname" style="margin-top:6px;font-size:14px;font-weight:800">Group name</label>
+<input id="gname" type="text" value="{{name}}" onChange="{{onName}}" placeholder="Goa Trip" style="height:56px;box-sizing:border-box;padding:0 14px;background:#fff;border:2px solid #1F1A2E;border-radius:16px;box-shadow:3px 3px 0 #1F1A2E;font:inherit;font-size:19px;font-weight:700;color:#1F1A2E;outline:none">
+
+<div style="margin-top:6px;font-size:14px;font-weight:800">What is it for?</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="5">
+<button onClick="{{t.pick}}" aria-pressed="{{t.on}}" class="press" style="display:flex;align-items:center;gap:8px;height:48px;box-sizing:border-box;padding:0 16px 0 12px;border:2px solid #1F1A2E;border-radius:24px;font-size:15px;font-weight:800;color:#1F1A2E;cursor:pointer;transition:background 160ms cubic-bezier(.16,1,.3,1);background: {{t.bg}};box-shadow: {{t.shadow}}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{t.icon}}" fill="none" stroke="#1F1A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{t.label}}</button>
+</sc-for>
+</div>
+
+<label for="gbudget" style="margin-top:6px;font-size:14px;font-weight:800">Trip budget (optional)</label>
+<div style="display:flex;align-items:center;gap:8px;height:56px;box-sizing:border-box;padding:0 14px;background:#fff;border:2px solid #1F1A2E;border-radius:16px;box-shadow:3px 3px 0 #1F1A2E">
+<span style="font-size:20px;font-weight:900">₹</span>
+<input id="gbudget" type="text" inputmode="numeric" value="{{budgetInput}}" onChange="{{onBudget}}" placeholder="No budget" style="flex:1;min-width:0;height:48px;border:0;background:transparent;font:inherit;font-size:19px;font-weight:700;color:#1F1A2E;outline:none">
+</div>
+<div style="display:flex;gap:8px">
+<sc-for list="{{budgetChips}}" as="b" hint-placeholder-count="3">
+<button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="flex:1;height:44px;border:2px solid #1F1A2E;border-radius:22px;font-size:14px;font-weight:800;color:#1F1A2E;cursor:pointer;transition:background 160ms cubic-bezier(.16,1,.3,1);background: {{b.bg}}">{{b.label}}</button>
+</sc-for>
+</div>
+
+<div style="flex-grow:1"></div>
+<a href="Invite.dc.html" class="press" style="display:flex;align-items:center;justify-content:center;min-height:58px;background:#FF5C8A;color:#1F1A2E;border:2px solid #1F1A2E;border-radius:18px;font-size:17px;font-weight:900;box-shadow:4px 4px 0 #1F1A2E">Create and invite friends</a>
+<p style="margin:0;text-align:center;font-size:12px;color:#5A5470">You can add more people any time.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { name: 'Mussoorie Trip', type: 0, budget: '50000' };
+}
+fmt(n) {
+const s = String(Math.abs(Math.round(n)));
+let last = s.slice(-3);
+const rest = s.slice(0, -3);
+if (rest) last = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last;
+return last;
+}
+renderVals() {
+const s = this.state;
+const T = [
+{ label: 'Trip', icon: 'M3 19l6-11 4 7 3-4 5 8z', bg: '#6C4DFF', fg: '#FFFFFF' },
+{ label: 'Party', icon: 'M12 3l2.2 6.2 6.3.4-4.9 4 1.7 6.4L12 16.4 6.7 20l1.7-6.4-4.9-4 6.3-.4z', bg: '#FF5C8A', fg: '#1F1A2E' },
+{ label: 'Office', icon: 'M5 20V5h9v15M14 9h5v11M8 8h3M8 12h3M8 16h3M3 20h18', bg: '#FFD23F', fg: '#1F1A2E' },
+{ label: 'Home', icon: 'M4 11l8-7 8 7v9H4zM10 20v-6h4v6', bg: '#7DE0B5', fg: '#1F1A2E' },
+{ label: 'Other', icon: 'M5 12h.01M12 12h.01M19 12h.01', bg: '#C9B8FF', fg: '#1F1A2E' }
+];
+const cur = T[s.type];
+const types = T.map((t, i) => ({
+label: t.label,
+icon: t.icon,
+on: s.type === i,
+bg: s.type === i ? t.bg === '#6C4DFF' ? '#C9B8FF' : t.bg : '#FFFFFF',
+shadow: s.type === i ? '2px 2px 0 #1F1A2E' : 'none',
+pick: () => this.setState({ type: i })
+}));
+const bnum = parseInt(s.budget, 10) || 0;
+const budgetChips = [25000, 50000, 100000].map((v) => ({
+label: '₹' + this.fmt(v),
+on: bnum === v,
+bg: bnum === v ? '#FFD23F' : '#FFFFFF',
+pick: () => this.setState({ budget: String(v) })
+}));
+return {
+budgetInput: bnum ? this.fmt(bnum) : '',
+onBudget: (e) => this.setState({ budget: e.target.value.replace(/[^0-9]/g, '').slice(0, 8) }),
+budgetChips,
+budgetLine: bnum ? 'budget ₹' + this.fmt(bnum) : 'no budget',
+name: s.name,
+onName: (e) => this.setState({ name: e.target.value }),
+previewName: s.name.trim() ? s.name : 'Name your group',
+typeLabel: cur.label,
+typeKey: 'k' + s.type,
+tileBg: cur.bg,
+tileFg: cur.fg,
+icon: cur.icon,
+types
+};
+}
+}
+</script>
+</body>
+</html>

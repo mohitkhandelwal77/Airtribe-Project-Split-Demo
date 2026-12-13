@@ -1,0 +1,93 @@
+/* Hisaab Barabar design system — generated from tokens.json */
+:root, [data-theme="light"] {
+  --cream: #fff6e5; /* Page background of every screen. */
+  --white: #ffffff; /* Cards, inputs and sheets that sit on cream. */
+  --ink: #1f1a2e; /* Text, 2px borders and hard shadows. 15:1 on cream. */
+  --muted: #5a5470; /* Secondary text and hints. 6.7:1 on cream, 7:1 on white. */
+  --purple: #6c4dff; /* Brand colour. Active tab pills, switches, hero cards. Text on it must be white (5:1). */
+  --lilac: #c9b8ff; /* Soft brand fill for chips and icon tiles. Ink text only. */
+  --lilac-soft: #e9e3ff; /* Quiet panels, input tracks and hover backgrounds. */
+  --pink: #ff5c8a; /* Primary action button and alerts. Ink text only (5.9:1). Never white text. */
+  --yellow: #ffd23f; /* Highlights, active nav pill, secondary action. Ink text only. */
+  --mint: #7de0b5; /* On-track and success fills. Ink text only. */
+  --mint-soft: #d7f5e6; /* Success chips and the safe zone of the budget gauge. */
+  --sky: #5cc8ff; /* Fourth category colour. Ink text only. */
+  --owed: #0b7a4b; /* Money you will receive. Always paired with the word owed, 5.4:1 on white. */
+  --owe: #c42137; /* Money you must pay. Always paired with the word owe, 5.8:1 on white. */
+  --warn-soft: #ffe9b0; /* Watch state chip and the caution zone of the budget gauge. */
+  --shadow-sm: 3px 3px 0 #1f1a2e; /* Buttons and small cards. Collapses to 1px on press. */
+  --shadow-md: 4px 4px 0 #1f1a2e; /* Standard cards. */
+  --shadow-lg: 5px 5px 0 #1f1a2e; /* Hero cards and the gauge. */
+}
+:root {
+  --space-1: 4px; /* Icon to label gaps. */
+  --space-2: 8px; /* Gap between chips and small rows. */
+  --space-3: 12px; /* Gap inside cards. */
+  --space-4: 16px; /* Card padding. */
+  --space-5: 20px; /* Screen side padding. */
+  --space-6: 24px; /* Top padding and section gaps. */
+  --touch: 44px; /* Minimum height and width of anything tappable. */
+  --radius-sm: 10px; /* Small chips and list rows. */
+  --radius-md: 14px; /* Buttons and inputs. */
+  --radius-lg: 20px; /* Cards. */
+  --radius-xl: 26px; /* Hero cards and sheets. */
+  --radius-pill: 999px; /* Pills, chips, tab bar. */
+  --dur-tap: 90ms; /* Press feedback. */
+  --dur-micro: 160ms; /* Hover, colour changes, small toggles. */
+  --dur-menu: 240ms; /* Dropdowns, menus, tooltips. */
+  --dur-sheet: 320ms; /* Modals, sheets, accordions. */
+  --dur-page: 420ms; /* Screen transitions. */
+  --dur-stagger: 40ms; /* Delay between list items. Five items at most. */
+  --ease-out: cubic-bezier(.16,1,.3,1); /* Default. Fast start, soft stop. */
+  --ease-spring: cubic-bezier(.34,1.56,.64,1); /* Taps, toggles, sheets, pops. Overshoots 4 to 10 percent and settles. */
+  --ease-inout: cubic-bezier(.65,0,.35,1); /* Looping ambient motion only. */
+  --font-sans: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --text-display: 900 40px/42px var(--font-sans); /* Hero money numbers and welcome title. */
+  --text-title: 900 26px/29px var(--font-sans); /* Screen titles. */
+  --text-heading: 900 17px/22px var(--font-sans); /* Card headings. */
+  --text-body: 700 15px/22px var(--font-sans); /* Rows, inputs, buttons. */
+  --text-small: 700 13px/18px var(--font-sans); /* Hints and secondary lines. */
+  --text-tiny: 800 11px/14px var(--font-sans); /* Chips and captions. Never below 11px. */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 42px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 29px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+}
+.heading {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.tiny {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settle up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{text-decoration:none}
+button{font-family:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes travel{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 22px);opacity:0}}
+@keyframes nudge{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(6px);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.rise{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+.press{transition:transform 90ms cubic-bezier(.34,1.56,.64,1),box-shadow 90ms cubic-bezier(.16,1,.3,1)}
+.press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1F1A2E !important}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#FFF6E5;color:#1F1A2E;padding:24px 20px;display:flex;flex-direction:column;gap:14px">
+
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Group.dc.html" aria-label="Back" style="width:44px;height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #1F1A2E;border-radius:50%"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke="#1F1A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<h1 style="margin:0;font-size:26px;font-weight:900;letter-spacing:-0.4px">Settle up</h1>
+</div>
+
+<div class="rise" style="background:#fff;border:2px solid #1F1A2E;border-radius:24px;padding:18px;box-shadow:5px 5px 0 #1F1A2E;display:flex;flex-direction:column;align-items:center;gap:10px">
+<div style="width:100%;display:flex;align-items:center;gap:10px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div aria-hidden="true" style="width:52px;height:52px;box-sizing:border-box;border-radius:50%;background:#5CC8FF;border:2px solid #1F1A2E;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900">A</div><span style="font-size:12px;font-weight:800">You</span></div>
+<div aria-hidden="true" style="position:relative;flex-grow:1;height:22px;margin-bottom:16px"><div style="position:absolute;left:0;right:0;top:10px;border-top:3px dashed #1F1A2E"></div><div style="position:absolute;top:0;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:#FFD23F;border:2px solid #1F1A2E;animation:travel 2s ease-in-out infinite"></div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div aria-hidden="true" style="width:52px;height:52px;box-sizing:border-box;border-radius:50%;background:#6C4DFF;color:#fff;border:2px solid #1F1A2E;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900">R</div><span style="font-size:12px;font-weight:800">Riya</span></div>
+</div>
+<div style="display:flex;align-items:center;gap:14px">
+<button onClick="{{minus}}" aria-label="Decrease by 100 rupees" class="press" style="width:48px;height:48px;border:2px solid #1F1A2E;border-radius:50%;background:#fff;font-size:26px;font-weight:700;color:#1F1A2E;cursor:pointer;box-shadow:2px 2px 0 #1F1A2E">−</button>
+<div style="min-width:150px;text-align:center"><div style="font-size:12px;font-weight:700;color:#5A5470">You pay Riya</div><div style="font-size:44px;line-height:1.05;font-weight:900;letter-spacing:-1px" aria-live="polite">₹{{amtText}}</div></div>
+<button onClick="{{plus}}" aria-label="Increase by 100 rupees" class="press" style="width:48px;height:48px;border:2px solid #1F1A2E;border-radius:50%;background:#fff;font-size:26px;font-weight:700;color:#1F1A2E;cursor:pointer;box-shadow:2px 2px 0 #1F1A2E">+</button>
+</div>
+<button onClick="{{full}}" style="height:36px;padding:0 14px;border:2px solid #1F1A2E;border-radius:18px;font-size:13px;font-weight:800;color:#1F1A2E;cursor:pointer;background: {{fullBg}}">Pay the full ₹1,540</button>
+</div>
+
+<div>
+<div style="font-size:14px;font-weight:900;margin-bottom:8px">Pay with</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="4">
+<button onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="display:flex;align-items:center;gap:10px;height:52px;box-sizing:border-box;padding:0 12px;border:2px solid #1F1A2E;border-radius:16px;color:#1F1A2E;font-size:14px;font-weight:800;text-align:left;cursor:pointer;transition:background 160ms cubic-bezier(.16,1,.3,1),box-shadow 160ms cubic-bezier(.16,1,.3,1);background: {{m.bg}};box-shadow: {{m.shadow}}"><span aria-hidden="true" style="width:28px;height:28px;box-sizing:border-box;flex-shrink:0;border-radius:50%;border:2px solid #1F1A2E;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:#fff">{{m.mono}}</span>{{m.name}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px;box-sizing:border-box;padding:0 8px 0 14px;background:#E9E3FF;border:2px solid #1F1A2E;border-radius:16px">
+<div style="display:flex;flex-direction:column"><span style="font-size:11px;font-weight:700;color:#5A5470">Riya's UPI ID</span><span style="font-size:15px;font-weight:800">riya@okaxis</span></div>
+<button onClick="{{copy}}" style="height:36px;padding:0 14px;border:2px solid #1F1A2E;border-radius:12px;font-size:13px;font-weight:800;color:#1F1A2E;cursor:pointer;transition:background 160ms cubic-bezier(.16,1,.3,1);background: {{copyBg}}">{{copyLabel}}</button>
+</div>
+
+<div style="flex-grow:1"></div>
+
+<div style="position:relative;height:64px;box-sizing:border-box;background:#fff;border:2px solid #1F1A2E;border-radius:32px;overflow:hidden">
+<div aria-hidden="true" style="position:absolute;left:0;top:0;bottom:0;background:#7DE0B5;transition:width .55s cubic-bezier(.16,1,.3,1);width: {{fillW}}px"></div>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px;padding-left:40px;font-size:16px;font-weight:900;opacity: {{labelOp}};transition:opacity 160ms cubic-bezier(.16,1,.3,1)">Slide to pay ₹{{amtText}}<svg width="22" height="22" viewBox="0 0 22 22" style="animation:nudge 1.2s ease-in-out infinite"><path d="M8 5l6 6-6 6" fill="none" stroke="#1F1A2E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<button onClick="{{slide}}" aria-label="Pay ₹{{amtText}} to Riya" style="position:absolute;top:4px;width:52px;height:52px;border:0;border-radius:50%;background:#1F1A2E;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:left .55s cubic-bezier(.16,1,.3,1);left: {{thumbLeft}}px"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 11h12M12 6l5 5-5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<p style="margin:0;text-align:center;font-size:12px;line-height:1.4;color:#5A5470">Riya gets a request to confirm. Your balance updates once she does.</p>
+
+<sc-if value="{{paid}}" hint-placeholder-val="{{ false }}">
+<div role="status" class="rise" style="position:absolute;left:0;top:0;right:0;bottom:0;z-index:5;background:#FFF6E5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px;text-align:center;box-sizing:border-box">
+<svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true" style="animation:pop .5s cubic-bezier(.16,1,.3,1) both"><circle cx="64" cy="64" r="58" fill="#FFD23F" stroke="#1F1A2E" stroke-width="3"/><path d="M38 66l17 17 35-38" fill="none" stroke="#1F1A2E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100" stroke-dashoffset="100" style="animation:draw .5s .3s cubic-bezier(.16,1,.3,1) forwards"/></svg>
+<h2 style="margin:10px 0 0;font-size:30px;font-weight:900">Request sent</h2>
+<p style="margin:0;font-size:16px;line-height:1.4;font-weight:700">₹{{amtText}} to Riya via {{methodName}}</p>
+<p style="margin:0;font-size:15px;line-height:1.4;color:#5A5470">Your balance updates when Riya confirms she got it.</p>
+<div style="height:14px"></div>
+<a href="Group.dc.html" class="press" style="width:100%;max-width:300px;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#FF5C8A;color:#1F1A2E;border:2px solid #1F1A2E;border-radius:18px;font-size:17px;font-weight:900;box-shadow:3px 3px 0 #1F1A2E">Back to group</a>
+<sc-for list="{{pieces}}" as="c" hint-placeholder-count="16">
+<span aria-hidden="true" style="position:absolute;left:190px;top:300px;width:10px;height:16px;box-sizing:border-box;border:2px solid #1F1A2E;border-radius:3px;background: {{c.color}};transition:transform .95s cubic-bezier(.16,1,.3,1),opacity .5s .6s;transform: translate({{c.x}}px, {{c.y}}px) rotate({{c.r}}deg);opacity: {{c.o}}"></span>
+</sc-for>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { amt: 1540, method: 0, copied: false, slid: false, paid: false, burst: false };
+}
+componentWillUnmount() {
+clearTimeout(this._a);
+clearTimeout(this._b);
+clearTimeout(this._c);
+}
+fmt(n) {
+const s = String(Math.abs(Math.round(n)));
+let last = s.slice(-3);
+const rest = s.slice(0, -3);
+if (rest) last = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last;
+return last;
+}
+slide() {
+if (this.state.slid) return;
+this.setState({ slid: true });
+this._a = setTimeout(() => {
+this.setState({ paid: true, burst: false });
+this._b = setTimeout(() => this.setState({ burst: true }), 60);
+}, 700);
+}
+copy() {
+this.setState({ copied: true });
+clearTimeout(this._c);
+this._c = setTimeout(() => this.setState({ copied: false }), 1800);
+}
+renderVals() {
+const s = this.state;
+const names = ['Google Pay', 'PhonePe', 'Paytm', 'Other UPI app'];
+const monos = ['G', 'P', 'T', '+'];
+const methods = names.map((name, i) => ({
+name,
+mono: monos[i],
+on: s.method === i,
+bg: s.method === i ? '#FFD23F' : '#FFFFFF',
+shadow: s.method === i ? '2px 2px 0 #1F1A2E' : 'none',
+pick: () => this.setState({ method: i })
+}));
+const colors = ['#6C4DFF', '#FF5C8A', '#FFD23F', '#7DE0B5', '#5CC8FF'];
+const pieces = [];
+for (let i = 0; i < 16; i++) {
+const a = (i / 16) * Math.PI * 2;
+const d = 120 + (i % 3) * 45;
+pieces.push({
+color: colors[i % 5],
+x: s.burst ? Math.round(Math.cos(a) * d) : 0,
+y: s.burst ? Math.round(Math.sin(a) * d) + 40 : 0,
+r: s.burst ? 200 + i * 40 : 0,
+o: s.burst ? 0 : 1
+});
+}
+const thumbLeft = s.slid ? 286 : 4;
+return {
+amtText: this.fmt(s.amt),
+minus: () => this.setState({ amt: Math.max(100, s.amt - 100) }),
+plus: () => this.setState({ amt: Math.min(1540, s.amt + 100) }),
+full: () => this.setState({ amt: 1540 }),
+fullBg: s.amt === 1540 ? '#FFD23F' : '#FFFFFF',
+methods,
+methodName: names[s.method],
+copy: () => this.copy(),
+copyLabel: s.copied ? 'Copied' : 'Copy',
+copyBg: s.copied ? '#7DE0B5' : '#FFFFFF',
+slide: () => this.slide(),
+thumbLeft,
+fillW: thumbLeft + 52,
+labelOp: s.slid ? 0 : 1,
+paid: s.paid,
+pieces
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "manifestVersion": 3,
+  "name": "Hisaab Barabar design system",
+  "namespace": "HisaabBarabar",
+  "files": [
+    "components/Button/README.md",
+    "components/Gauge/README.md",
+    "components/Switch/README.md",
+    "components/Toast/README.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Primary and secondary buttons for Hisaab Barabar."
+    },
+    {
+      "name": "Gauge",
+      "group": "Widgets",
+      "summary": "The trip budget gauge."
+    },
+    {
+      "name": "Switch",
+      "group": "Controls",
+      "summary": "Toggle switch."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "Toast notification."
+    }
+  ],
+  "assetGroups": []
+}

@@ -1,0 +1,8 @@
+<!-- @dsCard group="Controls" height=110 subtitle="Knob springs and stretches" -->
+<style>body{margin:0;padding:24px;background:var(--cream);font-family:var(--font-sans);display:flex;gap:28px;align-items:center}
+input{position:absolute;opacity:0}.sw{display:block;position:relative;width:64px;height:36px;box-sizing:border-box;background:var(--lilac-soft);border:2px solid var(--ink);border-radius:18px;cursor:pointer;transition:background var(--dur-menu) var(--ease-out)}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;box-sizing:border-box;background:var(--white);border:2px solid var(--ink);border-radius:13px;transition:transform var(--dur-menu) var(--ease-spring)}
+input:checked+.sw{background:var(--mint)}input:checked+.sw::after{transform:translateX(28px)}
+span{font-weight:800;color:var(--ink)}</style>
+<div style="display:flex;gap:10px;align-items:center"><input id="a" type="checkbox"><label for="a" class="sw" aria-label="Reminders"></label><span>Reminders</span></div>
+<div style="display:flex;gap:10px;align-items:center"><input id="b" type="checkbox" checked><label for="b" class="sw" aria-label="Weekly summary"></label><span>Weekly summary</span></div>

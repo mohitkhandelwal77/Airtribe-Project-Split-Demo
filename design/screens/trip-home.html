@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+a{text-decoration:none}
+button{font-family:inherit}
+.ns::-webkit-scrollbar{display:none}
+.ns{scrollbar-width:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-7px)}}
+.rise{animation:rise .5s cubic-bezier(.16,1,.3,1) both}
+.press{transition:transform 90ms cubic-bezier(.34,1.56,.64,1),box-shadow 90ms cubic-bezier(.16,1,.3,1)}
+.press:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1F1A2E !important}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;box-sizing:border-box;overflow:hidden;background:#FFF6E5;color:#1F1A2E">
+<div class="ns" style="height:100%;overflow-y:auto;padding:24px 20px 110px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Groups.dc.html" aria-label="Back to groups" style="width:44px;height:44px;box-sizing:border-box;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #1F1A2E;border-radius:50%"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke="#1F1A2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div style="flex-grow:1;min-width:0"><h1 style="margin:0;font-size:24px;line-height:1.1;font-weight:900;letter-spacing:-0.4px">Mussoorie Trip</h1><span style="font-size:13px;color:#5A5470">5 friends · 12 expenses</span></div>
+<a href="Invite.dc.html" aria-label="Invite friends" style="width:44px;height:44px;box-sizing:border-box;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #1F1A2E;border-radius:50%"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.6" fill="none" stroke="#1F1A2E" stroke-width="2"/><circle cx="18" cy="6" r="2.6" fill="none" stroke="#1F1A2E" stroke-width="2"/><circle cx="18" cy="18" r="2.6" fill="none" stroke="#1F1A2E" stroke-width="2"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6" stroke="#1F1A2E" stroke-width="2"/></svg></a>
+</div>
+
+<div class="rise" style="position:relative;overflow:hidden;background:#E9E3FF;border:2px solid #1F1A2E;border-radius:26px;padding:18px;box-shadow:5px 5px 0 #1F1A2E">
+<div aria-hidden="true" style="position:absolute;right:-26px;top:-26px;width:110px;height:110px;box-sizing:border-box;border-radius:50%;border:16px solid #FFD23F;animation:drift 6s ease-in-out infinite"></div>
+<p style="position:relative;margin:0;font-size:13px;font-weight:700;color:#5A5470">Total spent</p>
+<p style="position:relative;margin:2px 0 4px;font-size:40px;line-height:1.05;font-weight:900;letter-spacing:-1px">₹{{total}}</p>
+<p style="position:relative;margin:0 0 14px;font-size:13px;color:#5A5470">₹4,860 per person</p>
+<div style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#FFD23F;border:2px solid #1F1A2E;border-radius:16px;padding:10px 10px 10px 14px">
+<div style="display:flex;flex-direction:column"><span style="font-size:12px;font-weight:700">You owe</span><span style="font-size:24px;line-height:1.1;font-weight:900">₹2,480</span></div>
+<a href="SettleUp.dc.html" class="press" style="height:44px;box-sizing:border-box;padding:0 18px;display:flex;align-items:center;background:#1F1A2E;color:#fff;border-radius:12px;font-size:14px;font-weight:800">Settle up</a>
+</div>
+</div>
+
+<a href="Budget.dc.html" class="rise press" style="display:flex;align-items:center;gap:12px;box-sizing:border-box;padding:12px 14px;background:#fff;color:#1F1A2E;border:2px solid #1F1A2E;border-radius:20px;box-shadow:3px 3px 0 #1F1A2E;animation-delay:.1s">
+<svg width="56" height="34" viewBox="0 0 56 34" aria-hidden="true" style="flex-shrink:0"><path d="M6 30 A22 22 0 0 1 50 30" fill="none" stroke="#1F1A2E" stroke-width="9"/><path d="M6 30 A22 22 0 0 1 50 30" fill="none" stroke="#D7F5E6" stroke-width="5"/><path d="M6 30 A22 22 0 0 1 50 30" fill="none" stroke="#7DE0B5" stroke-width="5" style="stroke-dasharray:33.6 80"/><path d="M26.5 30L28 12L29.5 30z" fill="#1F1A2E" transform="rotate(-6 28 30)"/><circle cx="28" cy="30" r="3.5" fill="#1F1A2E"/></svg>
+<div style="flex-grow:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:900">Trip budget</span><span style="font-size:13px;color:#5A5470">₹25,700 left of ₹50,000</span></div>
+<span style="padding:3px 10px;border:2px solid #1F1A2E;border-radius:999px;background:#D7F5E6;font-size:11px;font-weight:900">On track</span>
+</a>
+
+<div style="position:relative;display:flex;height:52px;box-sizing:border-box;padding:4px;background:#fff;border:2px solid #1F1A2E;border-radius:18px">
+<div aria-hidden="true" style="position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);background:#6C4DFF;border-radius:13px;transition:transform .35s cubic-bezier(.3,1.3,.5,1);transform: translateX({{thumbX}}%)"></div>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="position:relative;flex:1;height:100%;border:0;background:transparent;font-size:14px;font-weight:800;cursor:pointer;color: {{t.color}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isE}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{expenses}}" as="e" hint-placeholder-count="4">
+<div class="rise" style="background:#fff;border:2px solid #1F1A2E;border-radius:20px;overflow:hidden;animation-delay: {{e.delay}}s">
+<button onClick="{{e.toggle}}" aria-expanded="{{e.open}}" style="display:flex;width:100%;min-height:68px;box-sizing:border-box;align-items:center;gap:12px;padding:12px;border:0;background:transparent;text-align:left;color:#1F1A2E;cursor:pointer">
+<div style="width:44px;height:44px;box-sizing:border-box;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:2px solid #1F1A2E;border-radius:14px;background: {{e.tile}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" fill="none" stroke="#1F1A2E" stroke-width="2" stroke-linejoin="round"/><path d="M9 8h6M9 12h6" stroke="#1F1A2E" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div style="flex-grow:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:800">{{e.title}}</span><span style="font-size:12px;color:#5A5470">{{e.sub}}</span></div>
+<div style="display:flex;flex-direction:column;text-align:right"><span style="font-size:11px;color:#5A5470">you owe</span><span style="font-size:16px;font-weight:900;color:#C42137">{{e.owe}}</span></div>
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex-shrink:0;transition:transform 240ms cubic-bezier(.34,1.56,.64,1);transform: rotate({{e.rot}}deg)"><path d="M4 7l5 5 5-5" fill="none" stroke="#1F1A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<sc-if value="{{e.open}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="padding:0 12px 14px">
+<p style="margin:0 0 8px;font-size:12px;font-weight:800;color:#5A5470">Split equally between 5</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{e.people}}" as="p" hint-placeholder-count="5">
+<span style="display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;background:#FFF6E5;border:2px solid #1F1A2E;border-radius:999px;font-size:13px;font-weight:800"><span style="width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:2px solid #1F1A2E;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;background: {{p.bg}};color: {{p.fg}}">{{p.l}}</span>{{p.amt}}</span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<div style="text-align:center;font-size:13px;font-weight:700;color:#5A5470;padding:6px 0">8 older expenses</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isB}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="rise" style="background:#fff;border:2px solid #1F1A2E;border-radius:22px;padding:16px;box-shadow:4px 4px 0 #1F1A2E">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><h2 style="margin:0;font-size:16px;font-weight:900">Everyone's balance</h2><span style="font-size:12px;color:#5A5470">gets back / owes</span></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:10px">
+<div aria-hidden="true" style="width:32px;height:32px;box-sizing:border-box;flex-shrink:0;border-radius:50%;border:2px solid #1F1A2E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;background: {{b.bg}};color: {{b.fg}}">{{b.l}}</div>
+<div style="width:46px;flex-shrink:0;font-size:13px;font-weight:800">{{b.n}}</div>
+<div aria-hidden="true" style="position:relative;flex-grow:1;height:20px">
+<div style="position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#1F1A2E"></div>
+<div style="position:absolute;top:2px;bottom:2px;border:2px solid #1F1A2E;box-sizing:border-box;border-radius:6px;transition:left 1s cubic-bezier(.16,1,.3,1),width 1s cubic-bezier(.16,1,.3,1);left: {{b.left}}%;width: {{b.w}}%;background: {{b.bar}}"></div>
+</div>
+<div style="width:68px;flex-shrink:0;display:flex;flex-direction:column;text-align:right"><span style="font-size:14px;font-weight:900;color: {{b.color}}">{{b.amt}}</span><span style="font-size:11px;color:#5A5470">{{b.word}}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="rise" style="animation-delay:.1s;background:#fff;border:2px solid #1F1A2E;border-radius:22px;padding:16px;box-shadow:4px 4px 0 #1F1A2E">
+<h2 style="margin:0 0 4px;font-size:16px;font-weight:900">Who pays whom</h2>
+<p style="margin:0 0 12px;font-size:13px;color:#5A5470">3 payments settle the whole group.</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{pays}}" as="p" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:10px;min-height:48px">
+<span style="flex-grow:1;font-size:14px;font-weight:800">{{p.text}}</span>
+<span style="font-size:15px;font-weight:900">{{p.amt}}</span>
+<sc-if value="{{p.mine}}" hint-placeholder-val="{{ false }}"><a href="SettleUp.dc.html" class="press" style="height:40px;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;background:#FF5C8A;color:#1F1A2E;border:2px solid #1F1A2E;border-radius:12px;font-size:13px;font-weight:900;box-shadow:2px 2px 0 #1F1A2E">Settle</a></sc-if>
+<sc-if value="{{p.theirs}}" hint-placeholder-val="{{ false }}"><span style="height:40px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;border:2px dashed #5A5470;border-radius:12px;font-size:12px;font-weight:800;color:#5A5470">Waiting</span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isS}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div class="rise" style="background:#fff;border:2px solid #1F1A2E;border-radius:22px;padding:16px;box-shadow:4px 4px 0 #1F1A2E">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:900">Where the money went</h2><span style="font-size:12px;color:#5A5470">tap a category</span></div>
+<div style="position:relative;width:170px;height:170px;margin:12px auto 8px">
+<svg width="170" height="170" viewBox="0 0 140 140" role="img" aria-label="Spending by category: food 38 percent, stay 31 percent, travel 21 percent, fun 10 percent">
+<circle cx="70" cy="70" r="64" fill="none" stroke="#1F1A2E" stroke-width="2"/>
+<circle cx="70" cy="70" r="41" fill="none" stroke="#1F1A2E" stroke-width="2"/>
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="4">
+<circle cx="70" cy="70" r="52" fill="none" stroke-width="22" transform="rotate(-90 70 70)" stroke="{{s.color}}" stroke-dashoffset="{{s.off}}" style="transition:stroke-dasharray 1s cubic-bezier(.16,1,.3,1),opacity .25s;stroke-dasharray: {{s.dash}} 400;opacity: {{s.op}}"/>
+</sc-for>
+</svg>
+<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;text-align:center"><div style="font-size:11px;font-weight:700;color:#5A5470">{{centerLabel}}</div><div style="font-size:17px;font-weight:900;line-height:1.1">{{centerAmt}}</div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{legend}}" as="l" hint-placeholder-count="4">
+<button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="display:flex;align-items:center;gap:8px;min-height:48px;box-sizing:border-box;padding:6px 10px;border:2px solid #1F1A2E;border-radius:14px;color:#1F1A2E;text-align:left;cursor:pointer;transition:background 160ms cubic-bezier(.16,1,.3,1);background: {{l.bg}}">
+<span aria-hidden="true" style="width:14px;height:14px;box-sizing:border-box;flex-shrink:0;border-radius:50%;border:2px solid #1F1A2E;background: {{l.dot}}"></span>
+<span style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:800">{{l.n}} · {{l.pct}}</span><span style="font-size:12px;color:#1F1A2E">{{l.amt}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div class="rise" style="animation-delay:.15s;background:#FFD23F;border:2px solid #1F1A2E;border-radius:18px;padding:12px"><div style="font-size:12px;font-weight:700">Biggest expense</div><div style="font-size:18px;font-weight:900">₹8,000</div><div style="font-size:12px">Hotel Padmini</div></div>
+<div class="rise" style="animation-delay:.25s;background:#FF5C8A;border:2px solid #1F1A2E;border-radius:18px;padding:12px"><div style="font-size:12px;font-weight:700">Paid the most</div><div style="font-size:18px;font-weight:900">₹9,100</div><div style="font-size:12px">Riya</div></div>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<a href="AddExpense.dc.html" class="press" style="position:absolute;left:20px;right:20px;bottom:24px;height:58px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;background:#FF5C8A;color:#1F1A2E;border:2px solid #1F1A2E;border-radius:20px;font-size:17px;font-weight:900;box-shadow:4px 4px 0 #1F1A2E"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="#1F1A2E" stroke-width="2.6" stroke-linecap="round"/></svg>Add expense</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startTab":{"editor":"enum","options":["expenses","balances","spending"],"default":"expenses","section":"Start on"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const map = { expenses: 0, balances: 1, spending: 2 };
+const t = map[props.startTab];
+this.state = { tab: t === undefined ? 0 : t, ready: false, val: 0, open: 0, sel: null };
+}
+componentDidMount() {
+this._t = setTimeout(() => this.setState({ ready: true }), 80);
+let p = 0;
+this._i = setInterval(() => {
+p += 1 / 40;
+if (p >= 1) { p = 1; clearInterval(this._i); }
+this.setState({ val: 24300 * (1 - Math.pow(1 - p, 3)) });
+}, 28);
+}
+componentWillUnmount() {
+clearTimeout(this._t);
+clearTimeout(this._t2);
+clearInterval(this._i);
+}
+fmt(n) {
+const s = String(Math.abs(Math.round(n)));
+let last = s.slice(-3);
+const rest = s.slice(0, -3);
+if (rest) last = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last;
+return last;
+}
+pickTab(i) {
+this.setState({ tab: i, ready: false });
+clearTimeout(this._t2);
+this._t2 = setTimeout(() => this.setState({ ready: true }), 60);
+}
+renderVals() {
+const s = this.state;
+const r = s.ready;
+const who = {
+Riya: { l: 'R', bg: '#6C4DFF', fg: '#FFFFFF' },
+Sam: { l: 'S', bg: '#FF5C8A', fg: '#1F1A2E' },
+Meera: { l: 'M', bg: '#FFD23F', fg: '#1F1A2E' },
+Kabir: { l: 'K', bg: '#0B7A4B', fg: '#FFFFFF' },
+You: { l: 'A', bg: '#5CC8FF', fg: '#1F1A2E' }
+};
+const names = ['Riya', 'Sam', 'Meera', 'Kabir', 'You'];
+const tabs = ['Expenses', 'Balances', 'Spending'].map((label, i) => ({
+label,
+on: s.tab === i,
+color: s.tab === i ? '#FFFFFF' : '#1F1A2E',
+pick: () => this.pickTab(i)
+}));
+const ex = [
+{ title: 'Dinner at Landour', sub: 'Riya paid ₹3,200 · Today', each: 640, tile: '#FFD23F' },
+{ title: 'Cab to Dehradun', sub: 'Sam paid ₹4,500 · Today', each: 900, tile: '#FF5C8A' },
+{ title: 'Kempty Falls tickets', sub: 'Meera paid ₹2,000 · Yesterday', each: 400, tile: '#C9B8FF' },
+{ title: 'Room service', sub: 'Kabir paid ₹2,700 · Yesterday', each: 540, tile: '#7DE0B5' }
+];
+const expenses = ex.map((e, i) => ({
+title: e.title,
+sub: e.sub,
+owe: '₹' + e.each,
+tile: e.tile,
+delay: 0.05 * i,
+open: s.open === i,
+rot: s.open === i ? 180 : 0,
+toggle: () => this.setState({ open: s.open === i ? -1 : i }),
+people: names.map((n) => ({ ...who[n], amt: '₹' + e.each }))
+}));
+const bal = [['Meera', 2200], ['Riya', 1540], ['Sam', 940], ['Kabir', -2200], ['You', -2480]];
+const bars = bal.map(([n, v]) => {
+const w = r ? (Math.abs(v) / 2480) * 46 : 0;
+return {
+n,
+l: who[n].l,
+bg: who[n].bg,
+fg: who[n].fg,
+w,
+left: v >= 0 ? 50 : 50 - w,
+bar: v >= 0 ? '#7DE0B5' : '#FF8FA8',
+amt: (v >= 0 ? '+' : '-') + '₹' + this.fmt(v),
+color: v >= 0 ? '#0B7A4B' : '#C42137',
+word: v >= 0 ? 'gets back' : 'owes'
+};
+});
+const pays = [
+{ text: 'You pay Riya', amt: '₹1,540', mine: true, theirs: false },
+{ text: 'You pay Sam', amt: '₹940', mine: true, theirs: false },
+{ text: 'Kabir pays Meera', amt: '₹2,200', mine: false, theirs: true }
+];
+const cats = [
+{ n: 'Food', amt: 9234, pct: 38, c: '#6C4DFF' },
+{ n: 'Stay', amt: 7533, pct: 31, c: '#FF5C8A' },
+{ n: 'Travel', amt: 5103, pct: 21, c: '#FFD23F' },
+{ n: 'Fun', amt: 2430, pct: 10, c: '#C9B8FF' }
+];
+const C = 2 * Math.PI * 52;
+let cum = 0;
+const segs = cats.map((c, i) => {
+const len = (c.pct / 100) * C;
+const seg = {
+color: c.c,
+off: -cum,
+dash: r ? Math.max(len - 5, 0) : 0,
+op: s.sel === null || s.sel === i ? 1 : 0.25
+};
+cum += len;
+return seg;
+});
+const legend = cats.map((c, i) => ({
+n: c.n,
+pct: c.pct + '%',
+amt: '₹' + this.fmt(c.amt),
+dot: c.c,
+on: s.sel === i,
+bg: s.sel === i ? '#FFD23F' : '#FFFFFF',
+pick: () => this.setState({ sel: s.sel === i ? null : i })
+}));
+const selc = s.sel === null ? null : cats[s.sel];
+return {
+total: this.fmt(s.val),
+thumbX: s.tab * 100,
+tabs,
+isE: s.tab === 0,
+isB: s.tab === 1,
+isS: s.tab === 2,
+expenses,
+bars,
+pays,
+segs,
+legend,
+centerLabel: selc ? selc.n : 'Total',
+centerAmt: selc ? '₹' + this.fmt(selc.amt) : '₹24,300'
+};
+}
+}
+</script>
+</body>
+</html>
