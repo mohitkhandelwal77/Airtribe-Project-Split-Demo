@@ -48,12 +48,12 @@
 
 ## 7. MVP scope (built in phases)
 **Phase 1, core:** groups, friends, expenses (equal split, whole rupees), balances, simplest "who pays whom", settled-state confetti. Saved in this browser only.
-**Phase 2, online:** Google sign-in (the sign-in screen is already built, checked online later), groups shared across phones, invite link and QR, "Is this you?" claim, Activity.
+**Phase 2, online:** trips shared by link across phones, optional Google sign-in (your trips follow you to any phone), invite link and QR, "Is this you?" claim, Activity.
 **Phase 3, extras:** trip budget gauge and "what if we spend more", UPI settle-up with confirmation, Account screen.
 **Out for now:** unequal splits, other currencies, receipts, holding or moving money inside the app.
 
 ## 8. Assumptions
-- Group members trust each other; anyone can add expenses, but only the person who added one, or the organiser, can edit or delete it.
+- Trips work by a private link, with no login needed. Anyone with the link can view, add and edit, so friends must trust each other. Every change is logged and deleted expenses can be restored for 30 days. Only the organiser can rename or delete the whole trip. A long random code stops guessing, but this is not real privacy (docs/API_PLAN.md).
 - A member who paid for or shares an expense cannot be removed from the group.
 - "Deleting" a group removes it from your own list only. Other members keep seeing it. The organiser can leave once another member takes over as organiser. A group is erased fully only when its last member leaves.
 - Whole rupees only, equal split. Any extra rupee goes to the first people in the split.
@@ -68,7 +68,7 @@
 |---|---|
 | P1: groups, friends, expenses, balances, fewest-payments list | Edit an expense |
 | P1: phone-first layout, light animation, confetti when settled | Unequal splits |
-| P2: Google sign-in, name and photo from Google | Dark mode, sound effects |
+| P2: optional Google sign-in (trip list follows you, verified name) | Dark mode, sound effects |
 | P2: name and colour profile | Hindi text option |
 | P2: invite by link, QR or email; "Is this you?" | Spending donut by category |
 | P2: groups list with owed and owe totals; Activity | Recurring expenses |

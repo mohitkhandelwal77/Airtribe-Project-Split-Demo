@@ -20,9 +20,9 @@ Each step ends with something you can open and check. All screens follow design/
 | # | Step | You can check |
 |---|---|---|
 | 9 | Pick the online service and agree costs (API_PLAN.md decisions) | Your OK |
-| 10 | Real Google login checked on a server, name and photo from Google | Log in on two phones |
-| 11 | Groups saved online and shared across phones | Expense added on one phone shows on the other |
-| 12 | Invites: link, QR, add by email, "Is this you?" | Join from a WhatsApp link |
+| 10 | Online store set up (docs/API_PLAN.md): trips by link, history, 30-day restore, organiser link | Open one trip link on two phones |
+| 11 | "Share this trip" button moves a phone trip online | Expense added on one phone shows on the other |
+| 12 | Optional Google sign-in checked on a server: my trips follow me, verified name | Sign in on a second phone and see the same trips |
 | 13 | Groups list and Activity | Overall owed and owe numbers match |
 
 ## Phase 3: extras
